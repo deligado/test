@@ -1,0 +1,139 @@
+:root {
+  --det-primary: #2855d9;
+  --det-secondary: #1f2a44;
+  --det-accent: #17c998;
+  --det-bg: #f5f7fb;
+  --det-card: #ffffff;
+  --det-text: #1e293b;
+  --det-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --det-radius: 14px;
+  --det-font: Consolas, "SFMono-Regular", Menlo, Monaco, "Liberation Mono", monospace;
+}
+
+body {
+  font-family: var(--det-font);
+  background: var(--det-bg);
+  color: var(--det-text);
+}
+
+.det-navbar {
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+.det-navbar .nav-link,
+.det-navbar .navbar-brand {
+  color: var(--det-secondary);
+}
+
+.det-frame-card {
+  border-radius: var(--det-radius);
+  background: var(--det-card);
+  box-shadow: var(--det-shadow);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.det-search-wrapper {
+  width: 180px;
+  transition: width 0.25s ease;
+}
+
+.det-search-wrapper:hover,
+.det-search-wrapper:focus-within {
+  width: 300px;
+}
+
+.det-search-input {
+  border-radius: 999px;
+}
+
+.det-hero {
+  border-radius: var(--det-radius);
+  overflow: hidden;
+}
+
+.det-slide {
+  display: none;
+  min-height: 360px;
+  padding: 2rem;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(40, 85, 217, 0.95), rgba(31, 42, 68, 0.95));
+}
+
+.det-slide.active {
+  display: flex;
+  align-items: center;
+}
+
+.det-slider-nav {
+  position: absolute;
+  inset: auto 1rem 1rem auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.det-references-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: det-scroll 25s linear infinite;
+}
+
+.det-references:hover .det-references-track,
+.det-references:focus-within .det-references-track {
+  animation-play-state: paused;
+}
+
+@keyframes det-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.det-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.det-footer a { color: #e2e8f0; }
+
+.det-back-to-top,
+.det-dark-toggle {
+  position: fixed;
+  right: 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  background: var(--det-primary);
+  color: #fff;
+  box-shadow: var(--det-shadow);
+  z-index: 1050;
+}
+
+.det-dark-toggle { bottom: 1.2rem; }
+.det-back-to-top { bottom: 4.2rem; display: none; }
+.det-back-to-top.visible { display: inline-flex; align-items: center; justify-content: center; }
+
+body.dark-mode {
+  --det-bg: #020617;
+  --det-card: #0f172a;
+  --det-text: #e2e8f0;
+  background-image: linear-gradient(rgba(2, 6, 23, 0.88), rgba(2, 6, 23, 0.93)), url('../img/bg-systemroom.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+body.dark-mode .det-navbar,
+body.dark-mode .dropdown-menu {
+  background: #0b1220;
+}
+
+body.dark-mode .det-navbar .nav-link,
+body.dark-mode .det-navbar .navbar-brand {
+  color: #cbd5e1;
+}
+
+body.dark-mode .det-footer {
+  background: #020617;
+}
